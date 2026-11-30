@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: RFW 防火墙 API
-  version: 0.1.0
+  version: 0.1.9
   description: |
     # RFW - 基于 eBPF/XDP 的高性能防火墙 API 文档
 
@@ -12,7 +12,7 @@ info:
     name: RFW 项目
     url: https://github.com/danbai/rfw
   license:
-    name: MIT
+    name: MIT OR Apache-2.0
 
 servers:
   - url: http://localhost:8080
@@ -239,5 +239,7 @@ components:
           type: string
         api_version:
           type: string
+          description: 程序版本号（与 rfw crate 版本一致）
+          example: "0.1.9"
         rule_count:
           type: integer

@@ -519,7 +519,7 @@ async fn get_status(State(state): State<AppState>) -> impl IntoResponse {
     let rules = state.rules.lock().await;
     Json(StatusResponse {
         iface: state.iface.clone(),
-        api_version: "0.1.0",
+        api_version: env!("CARGO_PKG_VERSION"),
         rule_count: rules.entries.len(),
     })
 }
